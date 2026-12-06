@@ -169,7 +169,7 @@ const Inventory = () => {
       
       <Grid templateColumns={{ base: '1fr', sm: 'repeat(2, 1fr)', lg: 'repeat(3, 1fr)', xl: 'repeat(4, 1fr)'}} gap={6} mb={8} >
         {visibleProducts.map((product) => (
-          <ProductCard key={product.id} product={product} />
+          <ProductCard key={product.id} product={product} onClick={() => navigate(`/dashboard/product/${product.id}`)} />
         ))}
       </Grid>
 

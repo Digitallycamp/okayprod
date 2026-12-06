@@ -7,7 +7,11 @@ import ProtectedRoutesGuard from './guard/ProtectedRoutesGuard';
 import RoleProtectedGuard from './guard/RoleProtectedGuard';
 import DigitalProduct from '../features/admin/products/add-product/DigitalProduct.jsx'
 const PhysicalProduct = lazy(() => import('../features/admin/products/add-product/PhysicalProduct'));
+const Checkout = lazy(() => import('../features/admin/dashboard/Checkout'));
+const OrderConfirmed = lazy(() => import('../features/admin/dashboard/OrderConfirmed'));
 import SettingsProfilePage from '../features/admin/settings';
+import ProductDetail from '../features/admin/dashboard/ProductDetail.jsx';
+
 // const DashboardOverview = lazy(() =>
 // 	import('../features/admin/DashboardLayout')
 // );
@@ -23,7 +27,7 @@ const SettingsLayout = lazy(() => import('../features/admin/settings/SettingsLay
 const Inventory = lazy(() => import('../features/admin/dashboard/inventory'));
 const Transactions = lazy(() => import('../features/admin/transactions'));
 const SecurityAccess = lazy(() => import('../features/admin/settings/securityAccess'));
-const paymentBilling = lazy(() => import('../features/admin/settings/paymentBilling'));
+const PaymentBilling = lazy(() => import('../features/admin/settings/paymentBilling'));
 const suspenseFallback = (
 	<Center minH="200px">
 		<Spinner color="#A94F00" size="lg" />
@@ -72,6 +76,19 @@ const routeObjects = [
                         path: 'add-new-product/physical',
                         element: <PhysicalProduct />,
                     },
+					{
+					path: 'product/:id',
+					element: withSuspense(<ProductDetail />),
+					},
+					
+					{
+					path: 'order-confirmed/:id',
+					element: withSuspense(<OrderConfirmed />),
+					},
+					{
+					path: 'checkout/:id',
+					element: withSuspense(<Checkout />),
+					},
 					{ path: 'orders', element: <p>Orders</p> },
 					{ path: 'inventory', element: withSuspense(<Inventory />) },
 					{
@@ -80,7 +97,7 @@ const routeObjects = [
 						children: [
 							{ index: true, element: withSuspense(<ProfileDetails />) },
 							{ path: 'storefront', element: withSuspense(<StorefrontSettings />) },
-							{ path: 'payments', element: withSuspense(<paymentBilling />) },
+							{ path: 'payments', element: withSuspense(<PaymentBilling />) },
 							{ path: 'security', element: withSuspense(<SecurityAccess />) },
 						],
 					},
