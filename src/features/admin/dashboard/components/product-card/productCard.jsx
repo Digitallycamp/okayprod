@@ -1,7 +1,10 @@
 import { Box, Flex, Text, Badge, HStack, Avatar, Icon, Progress } from '@chakra-ui/react';
 import {  Package,  Download,  CloudDownload,  Calendar,  Users,  TrendingUp,  ShoppingCart, Circle} from 'lucide-react';
-const ProductCard = ({ product }) => {
+
+// 1. Add onClick to the props here
+const ProductCard = ({ product, onClick }) => {
   const { title, price, type, status, statusColor, description, image, footer } = product;
+  
   const getTypeIcon = () => {
     switch (type) {
       case 'digital':
@@ -25,9 +28,21 @@ const ProductCard = ({ product }) => {
   const isDraft = status === 'Draft';
 
   return (
-    <Box bg="white" borderRadius="xl" overflow="hidden" border="1px solid" borderColor="#E5EBF2"
-      transition="all 0.2s" _hover={{ shadow: 'md', transform: 'translateY(-2px)' }}
-      display="flex" flexDirection="column" h="100%" >
+    // 2. Add onClick and cursor here to the outer Box
+    <Box 
+      onClick={onClick}
+      cursor="pointer"
+      bg="white" 
+      borderRadius="xl" 
+      overflow="hidden" 
+      border="1px solid" 
+      borderColor="#E5EBF2"
+      transition="all 0.2s" 
+      _hover={{ shadow: 'md', transform: 'translateY(-2px)' }}
+      display="flex" 
+      flexDirection="column" 
+      h="100%" 
+    >
       <Box position="relative" h="192px" bg="#F7FAFE" overflow="hidden">
         <img  
         src={image}  alt={title}
