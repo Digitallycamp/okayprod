@@ -7,6 +7,8 @@ import ProtectedRoutesGuard from './guard/ProtectedRoutesGuard';
 import RoleProtectedGuard from './guard/RoleProtectedGuard';
 import DigitalProduct from '../features/admin/products/add-product/DigitalProduct.jsx'
 const PhysicalProduct = lazy(() => import('../features/admin/products/add-product/PhysicalProduct'));
+const Service = lazy(() => import('../features/admin/products/add-product/Service'));
+
 const Checkout = lazy(() => import('../features/admin/dashboard/Checkout'));
 const OrderConfirmed = lazy(() => import('../features/admin/dashboard/OrderConfirmed'));
 import SettingsProfilePage from '../features/admin/settings';
@@ -77,6 +79,9 @@ const routeObjects = [
                         element: <PhysicalProduct />,
                     },
 					{
+                        path: 'add-new-product/service',
+                        element: <Service />,
+                    },
 					path: 'product/:id',
 					element: withSuspense(<ProductDetail />),
 					},
