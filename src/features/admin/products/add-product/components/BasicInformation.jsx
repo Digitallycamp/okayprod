@@ -84,11 +84,11 @@ const BasicInformation = ({ values, onChange }) => {
             <SimpleGrid columns={{ base: 1, md: 2 }} spacing={{ base: 5, md: 6 }} mt={{ base: 5, md: 6 }}>
                 <FormControl>
                     <FormLabel mb="7px" fontSize="12px" fontWeight="500" color="#252A2F">
-                        Price (USD)
+                        Price (NGN)
                     </FormLabel>
                     <Flex position="relative" align="center">
                         <Text position="absolute" left="12px" zIndex={1} fontSize="13px" color="#756B66" pointerEvents="none">
-                            $
+                            &#8358;
                         </Text>
                         <Input
                             name="price"
@@ -118,7 +118,7 @@ const BasicInformation = ({ values, onChange }) => {
                     </FormLabel>
                     <Flex position="relative" align="center">
                         <Text position="absolute" left="12px" zIndex={1} fontSize="13px" color="#756B66" pointerEvents="none">
-                            $
+                            &#8358;
                         </Text>
                         <Input
                             name="compareAtPrice"

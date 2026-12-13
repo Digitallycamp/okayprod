@@ -38,9 +38,6 @@ const ProductType = ({
     const navigate = useNavigate();
 
     const handleTypeClick = (type) => {
-        if (onProductTypeChange) {
-            onProductTypeChange(type.value);
-        }
         if (type.path) {
             navigate(type.path);
         }

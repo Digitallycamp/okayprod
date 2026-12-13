@@ -28,7 +28,7 @@ const PhysicalProduct = () => {
         handleSaveDraft,
         handlePublish,
         resetForm,
-    } = useProductForm();
+    } = useProductForm('physical');
 
     const handleCancel = () => {
         resetForm();
